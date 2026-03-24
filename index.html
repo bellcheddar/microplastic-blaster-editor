@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MicroPlastic Blaster — Visual Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="topbar-left">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+        <h1>MicroPlastic Blaster <span class="tag">Editor</span></h1>
+      </div>
+      <div class="topbar-center">
+        <button class="tab-btn active" data-tab="visual">Visual</button>
+        <button class="tab-btn" data-tab="game">Game Config</button>
+        <button class="tab-btn" data-tab="text">Text &amp; Content</button>
+        <button class="tab-btn" data-tab="layout">Layout &amp; Structure</button>
+        <button class="tab-btn" data-tab="media">Media</button>
+        <button class="tab-btn" data-tab="code">Source Code</button>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-undo" class="icon-btn" title="Undo (Ctrl+Z)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        </button>
+        <button id="btn-redo" class="icon-btn" title="Redo (Ctrl+Y)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"/></svg>
+        </button>
+        <span class="sep"></span>
+        <button id="btn-reset" class="text-btn danger" title="Reset all changes">Reset</button>
+        <button id="btn-export" class="primary-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export HTML
+        </button>
+      </div>
+    </header>
+
+    <div id="workspace">
+      <aside id="editor-panel">
+
+        <!-- ═══ TAB: Visual ═══ -->
+        <div class="tab-content active" data-panel="visual">
+          <div class="panel-scroll">
+
+            <section class="editor-section" id="sec-colors">
+              <h3>Color Palette</h3>
+              <div class="prop-group" id="edit-bodyBg"><label>Body Background</label><div class="color-row"><input type="color" data-css-var="bodyBg" value="#0a0a2e"><input type="text" data-css-var="bodyBg" value="#0a0a2e" class="color-text"></div></div>
+              <div class="prop-group" id="edit-wrapperBg"><label>Game Wrapper Background</label><div class="color-row"><input type="color" data-css-var="wrapperBg" value="#020617"><input type="text" data-css-var="wrapperBg" value="#020617" class="color-text"></div></div>
+              <div class="prop-group" id="edit-accent"><label>Primary Accent (Cyan)</label><div class="color-row"><input type="color" data-css-var="accent" value="#00e5ff"><input type="text" data-css-var="accent" value="#00e5ff" class="color-text"></div></div>
+              <div class="prop-group" id="edit-accentSecondary"><label>Secondary Accent</label><div class="color-row"><input type="color" data-css-var="accentSecondary" value="#00b8d4"><input type="text" data-css-var="accentSecondary" value="#00b8d4" class="color-text"></div></div>
+              <div class="prop-group" id="edit-textColor"><label>Text Color</label><div class="color-row"><input type="color" data-css-var="textColor" value="#e0f2ff"><input type="text" data-css-var="textColor" value="#e0f2ff" class="color-text"></div></div>
+              <div class="prop-group" id="edit-mutedText"><label>Subtitle/Muted Text</label><div class="color-row"><input type="color" data-css-var="mutedText" value="#a0a0d0"><input type="text" data-css-var="mutedText" value="#a0a0d0" class="color-text"></div></div>
+              <div class="prop-group" id="edit-healthGood"><label>Health Good Color</label><div class="color-row"><input type="color" data-css-var="healthGood" value="#4ecdc4"><input type="text" data-css-var="healthGood" value="#4ecdc4" class="color-text"></div></div>
+              <div class="prop-group" id="edit-healthWarn"><label>Health Warning Color</label><div class="color-row"><input type="color" data-css-var="healthWarn" value="#ffa502"><input type="text" data-css-var="healthWarn" value="#ffa502" class="color-text"></div></div>
+              <div class="prop-group" id="edit-healthDanger"><label>Health Danger Color</label><div class="color-row"><input type="color" data-css-var="healthDanger" value="#ff4757"><input type="text" data-css-var="healthDanger" value="#ff4757" class="color-text"></div></div>
+            </section>
+
+            <section class="editor-section" id="sec-typography">
+              <h3>Typography</h3>
+              <div class="prop-group" id="edit-fontFamily"><label>Font Family</label>
+                <select id="fontFamily">
+                  <option value='"Segoe UI", Tahoma, Geneva, Verdana, sans-serif' selected>Segoe UI</option>
+                  <option value='"Inter", sans-serif'>Inter</option>
+                  <option value='"Helvetica Neue", Arial, sans-serif'>Helvetica Neue</option>
+                  <option value='system-ui, sans-serif'>System UI</option>
+                  <option value='"JetBrains Mono", monospace'>JetBrains Mono</option>
+                </select>
+              </div>
+              <div class="prop-group" id="edit-titleSize"><label>Title Font Size</label><div class="slider-row"><input type="range" id="titleSize" min="1.0" max="4.0" step="0.1" value="2.0"><span class="range-val" id="titleSize-val">2.0em</span></div></div>
+              <div class="prop-group" id="edit-btnFontSize"><label>Button Font Size</label><div class="slider-row"><input type="range" id="btnFontSize" min="0.7" max="1.6" step="0.05" value="1.0"><span class="range-val" id="btnFontSize-val">1.0em</span></div></div>
+              <div class="prop-group" id="edit-subtitleSize"><label>Subtitle Font Size</label><div class="slider-row"><input type="range" id="subtitleSize" min="0.6" max="1.4" step="0.05" value="0.95"><span class="range-val" id="subtitleSize-val">0.95em</span></div></div>
+              <div class="prop-group" id="edit-infoTextSize"><label>Info/Instructions Font Size</label><div class="slider-row"><input type="range" id="infoTextSize" min="0.6" max="1.2" step="0.05" value="0.85"><span class="range-val" id="infoTextSize-val">0.85em</span></div></div>
+              <div class="prop-group" id="edit-factBoxSize"><label>Fact Box Font Size</label><div class="slider-row"><input type="range" id="factBoxSize" min="0.6" max="1.2" step="0.05" value="0.80"><span class="range-val" id="factBoxSize-val">0.80em</span></div></div>
+            </section>
+
+            <section class="editor-section" id="sec-buttons">
+              <h3>Button Styling</h3>
+              <div class="prop-group" id="edit-btnGradStart"><label>Button Gradient Start</label><div class="color-row"><input type="color" data-css-var="btnGradStart" value="#00e5ff"><input type="text" data-css-var="btnGradStart" value="#00e5ff" class="color-text"></div></div>
+              <div class="prop-group" id="edit-btnGradEnd"><label>Button Gradient End</label><div class="color-row"><input type="color" data-css-var="btnGradEnd" value="#00b8d4"><input type="text" data-css-var="btnGradEnd" value="#00b8d4" class="color-text"></div></div>
+              <div class="prop-group" id="edit-btnText"><label>Button Text Color</label><div class="color-row"><input type="color" data-css-var="btnText" value="#0a0a2e"><input type="text" data-css-var="btnText" value="#0a0a2e" class="color-text"></div></div>
+              <div class="prop-group" id="edit-btnRadius"><label>Button Border Radius</label><div class="slider-row"><input type="range" id="btnRadius" min="0" max="50" step="1" value="30"><span class="range-val" id="btnRadius-val">30px</span></div></div>
+              <div class="prop-group" id="edit-btnPadH"><label>Button Padding (H)</label><div class="slider-row"><input type="range" id="btnPadH" min="8" max="50" step="1" value="26"><span class="range-val" id="btnPadH-val">26px</span></div></div>
+            </section>
+
+            <section class="editor-section" id="sec-canvas">
+              <h3>Canvas &amp; Background</h3>
+              <div class="prop-group" id="edit-canvasRadius"><label>Canvas Border Radius</label><div class="slider-row"><input type="range" id="canvasRadius" min="0" max="24" step="1" value="8"><span class="range-val" id="canvasRadius-val">8px</span></div></div>
+              <div class="prop-group" id="edit-bgGradInner"><label>BG Gradient Inner</label><div class="color-row"><input type="color" data-css-var="bgGradInner" value="#1a1a4e"><input type="text" data-css-var="bgGradInner" value="#1a1a4e" class="color-text"></div></div>
+              <div class="prop-group" id="edit-bgGradMid"><label>BG Gradient Mid</label><div class="color-row"><input type="color" data-css-var="bgGradMid" value="#0f0f3a"><input type="text" data-css-var="bgGradMid" value="#0f0f3a" class="color-text"></div></div>
+              <div class="prop-group" id="edit-bgGradOuter"><label>BG Gradient Outer</label><div class="color-row"><input type="color" data-css-var="bgGradOuter" value="#050520"><input type="text" data-css-var="bgGradOuter" value="#050520" class="color-text"></div></div>
+              <div class="prop-group" id="edit-starCount"><label>Star Count</label><div class="slider-row"><input type="range" id="starCount" min="0" max="200" step="5" value="80"><span class="range-val" id="starCount-val">80</span></div></div>
+            </section>
+
+            <section class="editor-section" id="sec-overlays">
+              <h3>Screens / Overlays</h3>
+              <div class="prop-group" id="edit-overlayBg"><label>Overlay Background</label><div class="color-row"><input type="color" data-css-var="overlayBg" value="#0a0a2e"><input type="text" data-css-var="overlayBg" value="#0a0a2e" class="color-text"></div></div>
+              <div class="prop-group" id="edit-overlayOpacity"><label>Overlay Opacity</label><div class="slider-row"><input type="range" id="overlayOpacity" min="0.5" max="1.0" step="0.05" value="0.95"><span class="range-val" id="overlayOpacity-val">0.95</span></div></div>
+              <div class="prop-group" id="edit-overlayRadius"><label>Overlay Border Radius</label><div class="slider-row"><input type="range" id="overlayRadius" min="0" max="32" step="1" value="16"><span class="range-val" id="overlayRadius-val">16px</span></div></div>
+              <div class="prop-group" id="edit-overlayMaxW"><label>Overlay Max Width</label><div class="slider-row"><input type="range" id="overlayMaxW" min="300" max="800" step="10" value="520"><span class="range-val" id="overlayMaxW-val">520px</span></div></div>
+            </section>
+
+            <section class="editor-section" id="sec-hud">
+              <h3>HUD Styling &amp; Positioning</h3>
+              <div class="prop-group" id="edit-hudOpacity"><label>HUD Background Opacity</label><div class="slider-row"><input type="range" id="hudOpacity" min="0.2" max="1.0" step="0.05" value="0.55"><span class="range-val" id="hudOpacity-val">0.55</span></div></div>
+              <div class="prop-group" id="edit-hudRadius"><label>HUD Border Radius</label><div class="slider-row"><input type="range" id="hudRadius" min="0" max="24" step="1" value="16"><span class="range-val" id="hudRadius-val">16px</span></div></div>
+              <div class="prop-group" id="edit-hudTitleColor"><label>HUD Title Color</label><div class="color-row"><input type="color" data-css-var="hudTitleColor" value="#7dd3fc"><input type="text" data-css-var="hudTitleColor" value="#7dd3fc" class="color-text"></div></div>
+              <div class="prop-group" id="edit-hudTopOffset"><label>Top HUD Offset from Top</label><div class="slider-row"><input type="range" id="hudTopOffset" min="0" max="40" step="1" value="6"><span class="range-val" id="hudTopOffset-val">6px</span></div></div>
+              <div class="prop-group" id="edit-hudMaxWidth"><label>HUD Max Width</label><div class="slider-row"><input type="range" id="hudMaxWidth" min="400" max="1200" step="10" value="780"><span class="range-val" id="hudMaxWidth-val">780px</span></div></div>
+              <div class="prop-group" id="edit-hudFontSize"><label>HUD Font Size</label><div class="slider-row"><input type="range" id="hudFontSize" min="0.6" max="1.2" step="0.02" value="0.78"><span class="range-val" id="hudFontSize-val">0.78em</span></div></div>
+              <div class="prop-group" id="edit-hudTitleFontSize"><label>HUD Title Font Size</label><div class="slider-row"><input type="range" id="hudTitleFontSize" min="0.6" max="1.2" step="0.02" value="0.78"><span class="range-val" id="hudTitleFontSize-val">0.78em</span></div></div>
+              <div class="prop-group" id="edit-killChipFontSize"><label>Kill Chip Font Size</label><div class="slider-row"><input type="range" id="killChipFontSize" min="0.5" max="1.2" step="0.02" value="0.76"><span class="range-val" id="killChipFontSize-val">0.76em</span></div></div>
+              <div class="prop-group" id="edit-bottomHudPadding"><label>Bottom HUD Padding</label><div class="slider-row"><input type="range" id="bottomHudPadding" min="0" max="20" step="1" value="4"><span class="range-val" id="bottomHudPadding-val">4px</span></div></div>
+              <div class="prop-group" id="edit-coreHudFontSize"><label>Core HUD Font Size</label><div class="slider-row"><input type="range" id="coreHudFontSize" min="0.6" max="1.2" step="0.02" value="0.78"><span class="range-val" id="coreHudFontSize-val">0.78em</span></div></div>
+              <div class="prop-group" id="edit-hudMessageFontSize"><label>HUD Message Font Size</label><div class="slider-row"><input type="range" id="hudMessageFontSize" min="0.6" max="1.2" step="0.02" value="0.80"><span class="range-val" id="hudMessageFontSize-val">0.80em</span></div></div>
+            </section>
+
+            <section class="editor-section" id="sec-banners">
+              <h3>Banner Positioning</h3>
+              <div class="prop-group" id="edit-puBannerTop"><label>Powerup Banner Top %</label><div class="slider-row"><input type="range" id="puBannerTop" min="10" max="80" step="1" value="45"><span class="range-val" id="puBannerTop-val">45%</span></div></div>
+              <div class="prop-group" id="edit-vcBannerTop"><label>VC Banner Top %</label><div class="slider-row"><input type="range" id="vcBannerTop" min="10" max="80" step="1" value="55"><span class="range-val" id="vcBannerTop-val">55%</span></div></div>
+              <div class="prop-group" id="edit-bannerFontSize"><label>Banner Font Size</label><div class="slider-row"><input type="range" id="bannerFontSize" min="0.5" max="1.4" step="0.05" value="0.70"><span class="range-val" id="bannerFontSize-val">0.70em</span></div></div>
+            </section>
+
+            <section class="editor-section" id="sec-factbox">
+              <h3>Fact Box</h3>
+              <div class="prop-group" id="edit-factBorder"><label>Fact Box Border Color</label><div class="color-row"><input type="color" data-css-var="factBorder" value="#00e5ff"><input type="text" data-css-var="factBorder" value="#00e5ff" class="color-text"></div></div>
+              <div class="prop-group" id="edit-factBgOpacity"><label>Fact Box BG Opacity</label><div class="slider-row"><input type="range" id="factBgOpacity" min="0" max="0.4" step="0.02" value="0.1"><span class="range-val" id="factBgOpacity-val">0.10</span></div></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: Game Config ═══ -->
+        <div class="tab-content" data-panel="game">
+          <div class="panel-scroll">
+            <section class="editor-section" id="sec-dimensions">
+              <h3>Game Dimensions</h3>
+              <div class="prop-group" id="edit-gameWidth"><label>Canvas Width</label><input type="number" id="gameWidth" value="800" min="400" max="1920" step="10"></div>
+              <div class="prop-group" id="edit-gameHeight"><label>Canvas Height</label><input type="number" id="gameHeight" value="600" min="300" max="1080" step="10"></div>
+            </section>
+
+            <section class="editor-section" id="sec-difficulty">
+              <h3>Difficulty &amp; Timing</h3>
+              <div class="prop-group" id="edit-spawnRate"><label>Base Spawn Rate (lower = faster)</label><div class="slider-row"><input type="range" id="spawnRate" min="20" max="150" step="5" value="80"><span class="range-val" id="spawnRate-val">80</span></div></div>
+              <div class="prop-group" id="edit-minSpawnRate"><label>Min Spawn Rate</label><div class="slider-row"><input type="range" id="minSpawnRate" min="10" max="60" step="5" value="35"><span class="range-val" id="minSpawnRate-val">35</span></div></div>
+              <div class="prop-group" id="edit-spawnReduction"><label>Spawn Rate Reduction per Level</label><div class="slider-row"><input type="range" id="spawnReduction" min="1" max="10" step="1" value="4"><span class="range-val" id="spawnReduction-val">4</span></div></div>
+              <div class="prop-group" id="edit-levelTimer"><label>Level-up Timer (ticks)</label><div class="slider-row"><input type="range" id="levelTimer" min="200" max="1500" step="20" value="720"><span class="range-val" id="levelTimer-val">720</span></div></div>
+              <div class="prop-group" id="edit-puSpawnRate"><label>Power-up Spawn Rate</label><div class="slider-row"><input type="range" id="puSpawnRate" min="60" max="400" step="10" value="140"><span class="range-val" id="puSpawnRate-val">140</span></div></div>
+              <div class="prop-group" id="edit-enzymeSpeed"><label>Enzyme Speed</label><div class="slider-row"><input type="range" id="enzymeSpeed" min="4" max="20" step="1" value="9"><span class="range-val" id="enzymeSpeed-val">9</span></div></div>
+              <div class="prop-group" id="edit-cellDamage"><label>Cell Damage per Hit (base)</label><div class="slider-row"><input type="range" id="cellDamage" min="1" max="20" step="0.5" value="5"><span class="range-val" id="cellDamage-val">5</span></div></div>
+              <div class="prop-group" id="edit-cellDamageScale"><label>Cell Damage Scaling per Level</label><div class="slider-row"><input type="range" id="cellDamageScale" min="0" max="3" step="0.1" value="0.7"><span class="range-val" id="cellDamageScale-val">0.7</span></div></div>
+              <div class="prop-group" id="edit-startHealth"><label>Starting Health</label><div class="slider-row"><input type="range" id="startHealth" min="50" max="500" step="10" value="100"><span class="range-val" id="startHealth-val">100</span></div></div>
+              <div class="prop-group" id="edit-healAmount"><label>Heal Amount</label><div class="slider-row"><input type="range" id="healAmount" min="10" max="100" step="5" value="35"><span class="range-val" id="healAmount-val">35</span></div></div>
+            </section>
+
+            <section class="editor-section" id="sec-cell">
+              <h3>Cell Drawing &amp; Position</h3>
+              <div class="prop-group" id="edit-cellPosX"><label>Cell X Position (fraction)</label><div class="slider-row"><input type="range" id="cellPosX" min="0.1" max="0.9" step="0.05" value="0.5"><span class="range-val" id="cellPosX-val">0.50</span></div></div>
+              <div class="prop-group" id="edit-cellPosY"><label>Cell Y Position (from bottom)</label><div class="slider-row"><input type="range" id="cellPosY" min="40" max="200" step="5" value="80"><span class="range-val" id="cellPosY-val">80px</span></div></div>
+              <div class="prop-group" id="edit-cellRX"><label>Cell Radius X</label><div class="slider-row"><input type="range" id="cellRX" min="30" max="150" step="5" value="80"><span class="range-val" id="cellRX-val">80</span></div></div>
+              <div class="prop-group" id="edit-cellRY"><label>Cell Radius Y</label><div class="slider-row"><input type="range" id="cellRY" min="30" max="150" step="5" value="65"><span class="range-val" id="cellRY-val">65</span></div></div>
+              <div class="prop-group" id="edit-cellBadgeW"><label>Cell Badge Width</label><div class="slider-row"><input type="range" id="cellBadgeW" min="40" max="160" step="5" value="90"><span class="range-val" id="cellBadgeW-val">90</span></div></div>
+              <div class="prop-group" id="edit-cellBadgeH"><label>Cell Badge Height</label><div class="slider-row"><input type="range" id="cellBadgeH" min="20" max="80" step="2" value="34"><span class="range-val" id="cellBadgeH-val">34</span></div></div>
+              <div class="prop-group" id="edit-healthRingWidth"><label>Health Ring Width</label><div class="slider-row"><input type="range" id="healthRingWidth" min="1" max="12" step="1" value="4"><span class="range-val" id="healthRingWidth-val">4</span></div></div>
+            </section>
+
+            <section class="editor-section" id="sec-mp-types">
+              <h3>Microplastic Types</h3>
+              <div id="mp-types-list"></div>
+            </section>
+
+            <section class="editor-section" id="sec-mp-visuals">
+              <h3>Microplastic Visuals</h3>
+              <div class="prop-group" id="edit-mpGlowIntensity"><label>Glow Intensity (0=off)</label><div class="slider-row"><input type="range" id="mpGlowIntensity" min="0" max="1.0" step="0.05" value="0.50"><span class="range-val" id="mpGlowIntensity-val">0.50</span></div></div>
+              <div class="prop-group" id="edit-mpLabelFontSize"><label>Label Font Size</label><div class="slider-row"><input type="range" id="mpLabelFontSize" min="6" max="18" step="1" value="10"><span class="range-val" id="mpLabelFontSize-val">10px</span></div></div>
+              <div class="prop-group" id="edit-mpLabelOffset"><label>Label Offset Below</label><div class="slider-row"><input type="range" id="mpLabelOffset" min="4" max="30" step="1" value="10"><span class="range-val" id="mpLabelOffset-val">10px</span></div></div>
+              <div class="prop-group" id="edit-mpRotSpeedMin"><label>Rotation Speed Min</label><div class="slider-row"><input type="range" id="mpRotSpeedMin" min="0" max="0.2" step="0.005" value="0.025"><span class="range-val" id="mpRotSpeedMin-val">0.025</span></div></div>
+              <div class="prop-group" id="edit-mpRotSpeedMax"><label>Rotation Speed Max</label><div class="slider-row"><input type="range" id="mpRotSpeedMax" min="0" max="0.2" step="0.005" value="0.050"><span class="range-val" id="mpRotSpeedMax-val">0.050</span></div></div>
+            </section>
+
+            <section class="editor-section" id="sec-effects">
+              <h3>Effects</h3>
+              <div class="prop-group" id="edit-effectFadeSpeed"><label>Effect Fade Speed</label><div class="slider-row"><input type="range" id="effectFadeSpeed" min="0.005" max="0.08" step="0.005" value="0.020"><span class="range-val" id="effectFadeSpeed-val">0.020</span></div></div>
+              <div class="prop-group" id="edit-effectGrowRate"><label>Explosion Grow Rate</label><div class="slider-row"><input type="range" id="effectGrowRate" min="1.0" max="1.8" step="0.05" value="1.20"><span class="range-val" id="effectGrowRate-val">1.20</span></div></div>
+              <div class="prop-group" id="edit-sparkleCount"><label>Sparkle Dot Count</label><div class="slider-row"><input type="range" id="sparkleCount" min="4" max="30" step="1" value="14"><span class="range-val" id="sparkleCount-val">14</span></div></div>
+              <div class="prop-group" id="edit-scorePopFontSize"><label>Score Pop Font Size</label><div class="slider-row"><input type="range" id="scorePopFontSize" min="8" max="28" step="1" value="14"><span class="range-val" id="scorePopFontSize-val">14px</span></div></div>
+              <div class="prop-group" id="edit-scorePopRiseSpeed"><label>Score Pop Rise Speed</label><div class="slider-row"><input type="range" id="scorePopRiseSpeed" min="0.3" max="3" step="0.1" value="1.0"><span class="range-val" id="scorePopRiseSpeed-val">1.0</span></div></div>
+            </section>
+
+            <section class="editor-section" id="sec-pu-types">
+              <h3>Power-up Types</h3>
+              <div id="pu-types-list"></div>
+            </section>
+
+            <section class="editor-section" id="sec-cofounders">
+              <h3>Co-Founder Power-ups</h3>
+              <div class="prop-group" id="edit-marcColor"><label>Marc Power-up Color</label><div class="color-row"><input type="color" id="marcColor" value="#38bdf8"><input type="text" id="marcColor-text" value="#38bdf8" class="color-text"></div></div>
+              <div class="prop-group" id="edit-marcPower"><label>Marc Power Multiplier</label><div class="slider-row"><input type="range" id="marcPower" min="2" max="30" step="1" value="10"><span class="range-val" id="marcPower-val">10</span></div></div>
+              <div class="prop-group" id="edit-marcStreams"><label>Marc Streams</label><div class="slider-row"><input type="range" id="marcStreams" min="1" max="15" step="1" value="7"><span class="range-val" id="marcStreams-val">7</span></div></div>
+              <div class="prop-group" id="edit-paulColor"><label>Paul Power-up Color</label><div class="color-row"><input type="color" id="paulColor" value="#22c55e"><input type="text" id="paulColor-text" value="#22c55e" class="color-text"></div></div>
+              <div class="prop-group" id="edit-paulPower"><label>Paul Power Multiplier</label><div class="slider-row"><input type="range" id="paulPower" min="2" max="30" step="1" value="10"><span class="range-val" id="paulPower-val">10</span></div></div>
+              <div class="prop-group" id="edit-paulStreams"><label>Paul Streams</label><div class="slider-row"><input type="range" id="paulStreams" min="1" max="15" step="1" value="5"><span class="range-val" id="paulStreams-val">5</span></div></div>
+              <div class="prop-group" id="edit-marcChance"><label>Marc Spawn Chance</label><div class="slider-row"><input type="range" id="marcChance" min="0" max="0.5" step="0.01" value="0.10"><span class="range-val" id="marcChance-val">10%</span></div></div>
+              <div class="prop-group" id="edit-paulChance"><label>Paul Spawn Chance</label><div class="slider-row"><input type="range" id="paulChance" min="0" max="0.5" step="0.01" value="0.10"><span class="range-val" id="paulChance-val">10%</span></div></div>
+              <div class="prop-group" id="edit-vcChance"><label>VC Coin Spawn Chance</label><div class="slider-row"><input type="range" id="vcChance" min="0" max="0.9" step="0.05" value="0.70"><span class="range-val" id="vcChance-val">70%</span></div></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: Text & Content ═══ -->
+        <div class="tab-content" data-panel="text">
+          <div class="panel-scroll">
+            <section class="editor-section" id="sec-pagetitle"><h3>Page Title</h3>
+              <div class="prop-group" id="edit-pageTitle"><label>Browser Tab Title</label><input type="text" id="pageTitle" value="MicroPlastic Blaster - Elora Therapeutics" class="full-width"></div>
+            </section>
+            <section class="editor-section" id="sec-starttext"><h3>Start Screen</h3>
+              <div class="prop-group" id="edit-launchBtnText"><label>Launch Button Text</label><input type="text" id="launchBtnText" value="Launch MicroPlastic Blaster!" class="full-width"></div>
+              <div class="prop-group" id="edit-subtitle"><label>Subtitle</label><input type="text" id="subtitle" value="Deploy Enzymes. Destroy Microplastics. Save the Body." class="full-width"></div>
+              <div class="prop-group" id="edit-narrative"><label>Narrative</label><textarea id="narrative" rows="2" class="full-width">You're the body's enzyme defense, stopping harmful microplastics before they damage cells.</textarea></div>
+              <div class="prop-group" id="edit-factBoxText"><label>Fact Box Text</label><textarea id="factBoxText" rows="3" class="full-width"><strong>Did you know?</strong> Humans ingest ~5 grams of microplastic per week—roughly the weight of a credit card. Elora Therapeutics is developing the first FDA-targeted enzyme therapy to remove them.</textarea></div>
+              <div class="prop-group" id="edit-instructions"><label>Instructions (HTML)</label><textarea id="instructions" rows="5" class="full-width"><strong>Click</strong> to launch enzyme blasts at microplastic particles<br>
+<strong>Protect</strong> the cell from incoming microplastics<br>
+<strong>Collect</strong> power-ups to boost your enzyme potency<br>
+<strong>Survive</strong> as long as you can and set a high score!</textarea></div>
+              <div class="prop-group" id="edit-footerText"><label>Footer Text (HTML)</label><textarea id="footerText" rows="2" class="full-width">A game by <a href="https://www.eloratherapeutics.com" target="_blank">Elora Therapeutics</a><br>First-in-class enzyme therapy to remove microplastics from humans</textarea></div>
+            </section>
+            <section class="editor-section" id="sec-gotext"><h3>Game Over Screen</h3>
+              <div class="prop-group" id="edit-goTitle"><label>Game Over Title</label><input type="text" id="goTitle" value="Cell Overwhelmed!" class="full-width"></div>
+              <div class="prop-group" id="edit-goSubtitle"><label>Game Over Subtitle</label><input type="text" id="goSubtitle" value="The microplastics broke through your enzyme defense" class="full-width"></div>
+              <div class="prop-group" id="edit-goScoreLabel"><label>Score Label</label><input type="text" id="goScoreLabel" value="Microplastics Destroyed" class="full-width"></div>
+              <div class="prop-group" id="edit-endFactText"><label>End Fact Text (HTML)</label><textarea id="endFactText" rows="3" class="full-width">Plastic Fact: Microplastics don't just pollute oceans — they lodge in blood and tissues, quietly rewiring human health from the inside out. Help Elora get them out by supporting us!</textarea></div>
+              <div class="prop-group" id="edit-ctaText"><label>CTA Link Text</label><input type="text" id="ctaText" value="Elora Therapeutics — First-in-class enzyme therapy to remove microplastics from humans." class="full-width"></div>
+              <div class="prop-group" id="edit-ctaUrl"><label>CTA Link URL</label><input type="text" id="ctaUrl" value="https://eloratherapeutics.com" class="full-width"></div>
+              <div class="prop-group" id="edit-ctaPill"><label>CTA Pill Label</label><input type="text" id="ctaPill" value="Learn more" class="full-width"></div>
+              <div class="prop-group" id="edit-retryBtnText"><label>Retry Button Text</label><input type="text" id="retryBtnText" value="Try Again" class="full-width"></div>
+            </section>
+            <section class="editor-section" id="sec-hudlabels"><h3>HUD Labels</h3>
+              <div class="prop-group" id="edit-hudTitle"><label>Scoreboard Title</label><input type="text" id="hudTitle" value="Microplastics Removed + Powerups" class="full-width"></div>
+              <div class="prop-group" id="edit-puBanner"><label>Powerup Banner HTML</label><textarea id="puBanner" rows="1" class="full-width"><strong>Elora Therapeutics</strong> Powerup!</textarea></div>
+              <div class="prop-group" id="edit-vcBanner"><label>VC Banner HTML</label><textarea id="vcBanner" rows="1" class="full-width"><strong>Disease Progression Slowed Due to VC Funding.</strong></textarea></div>
+              <div class="prop-group" id="edit-hudPrefix"><label>HUD Message Prefix</label><input type="text" id="hudPrefix" value="This is inspired by enzyme therapy that digests PET microplastics inside cells. " class="full-width"></div>
+            </section>
+            <section class="editor-section" id="sec-roundmsg"><h3>Round Messages</h3>
+              <p class="help-text">One message per line. Shown randomly during gameplay.</p>
+              <textarea id="roundMessages" rows="12" class="full-width">Microplastics don't just pollute oceans — they lodge in blood and tissues, quietly rewiring human health from the inside out.
+Tiny plastic fragments slip past our natural defenses, accumulating where biology has no built-in way to break them down or clear them.
+PET microplastics behave like a stealth toxin, linked to chronic inflammation, metabolic dysfunction, and hormone disruption in humans.
+Every sip and breath can add more microplastic to a lifelong burden our bodies were never evolved to handle.
+Once microplastics cross into organs and circulation, they turn from environmental trash into a persistent, internal exposure risk.
+Plastic particles can infiltrate cells and immune pathways, stoking oxidative stress and inflammatory signals that won't easily switch off.
+Because we lack enzymes to digest synthetic polymers, microplastics can linger for years, acting as slow, silent drivers of disease.
+The same PET used in bottles and packaging is now turning up in human blood, raising hard questions about long-term health effects.
+Microplastics carry thousands of plastic-linked chemicals, creating a complex cocktail of potential endocrine and metabolic disruptors in the body.
+Without a way to actively remove them, microplastics risk becoming a permanent feature of human biology rather than a temporary contaminant.</textarea>
+            </section>
+            <section class="editor-section" id="sec-links"><h3>Links &amp; URLs</h3>
+              <div class="prop-group" id="edit-marcLinkedin"><label>Marc LinkedIn</label><input type="text" id="marcLinkedin" value="https://www.linkedin.com/in/marccdeller/" class="full-width"></div>
+              <div class="prop-group" id="edit-paulLinkedin"><label>Paul LinkedIn</label><input type="text" id="paulLinkedin" value="https://www.linkedin.com/in/paulswartzendruber/" class="full-width"></div>
+              <div class="prop-group" id="edit-eloraUrl"><label>Elora Website</label><input type="text" id="eloraUrl" value="https://www.eloratherapeutics.com" class="full-width"></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: Layout & Structure ═══ -->
+        <div class="tab-content" data-panel="layout">
+          <div class="panel-scroll">
+            <section class="editor-section" id="sec-visibility"><h3>Screen Visibility</h3>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="showFactBox" checked> Show Fact Box on Start Screen</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="showInstructions" checked> Show Instructions on Start Screen</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="showFooter" checked> Show Footer on Start Screen</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="showLeaderboard" checked> Show Leaderboard on Game Over</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="showKillBreakdown" checked> Show Kill Breakdown on Game Over</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="showPowerupStats" checked> Show Power-up Stats on Game Over</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="showAvatars" checked> Show Co-Founder Avatars</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="showEndCTA" checked> Show CTA on Game Over</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="showHudMessage" checked> Show Bottom HUD Message Bar</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="showMuteBtn" checked> Show Mute Button</label></div>
+            </section>
+            <section class="editor-section" id="sec-hudelements"><h3>HUD Elements</h3>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="hudShowScore" checked> Show Score</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="hudShowLevel" checked> Show Level</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="hudShowHealth" checked> Show Cell Health</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="hudShowEnzyme" checked> Show Enzyme Type</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="hudShowKills" checked> Show Kill Chips (top HUD)</label></div>
+              <div class="prop-group"><label class="toggle-label"><input type="checkbox" id="hudShowActivations" checked> Show Activation Counters</label></div>
+            </section>
+
+            <section class="editor-section" id="sec-playfield-pos"><h3>Playfield Element Positions</h3>
+              <p class="help-text">Position all major playfield elements. Coordinates are in game canvas pixels (800×600 default).</p>
+
+              <h4 class="subsection-label">Shooting Cell</h4>
+              <div class="prop-group" id="edit-cellPosXLayout"><label>Cell Center X (fraction 0–1)</label><div class="slider-row"><input type="range" id="cellPosXLayout" min="0.1" max="0.9" step="0.01" value="0.5"><span class="range-val" id="cellPosXLayout-val">0.50</span></div></div>
+              <div class="prop-group" id="edit-cellPosYLayout"><label>Cell Y (from bottom, px)</label><div class="slider-row"><input type="range" id="cellPosYLayout" min="30" max="300" step="5" value="80"><span class="range-val" id="cellPosYLayout-val">80px</span></div></div>
+              <div class="prop-group" id="edit-cellRXLayout"><label>Cell Width (radius X)</label><div class="slider-row"><input type="range" id="cellRXLayout" min="20" max="200" step="5" value="80"><span class="range-val" id="cellRXLayout-val">80</span></div></div>
+              <div class="prop-group" id="edit-cellRYLayout"><label>Cell Height (radius Y)</label><div class="slider-row"><input type="range" id="cellRYLayout" min="20" max="200" step="5" value="65"><span class="range-val" id="cellRYLayout-val">65</span></div></div>
+
+              <h4 class="subsection-label">Defense Shield (Health Ring)</h4>
+              <div class="prop-group" id="edit-healthRingGap"><label>Ring Gap from Cell</label><div class="slider-row"><input type="range" id="healthRingGap" min="2" max="30" step="1" value="10"><span class="range-val" id="healthRingGap-val">10</span></div></div>
+              <div class="prop-group" id="edit-healthRingWidthLayout"><label>Ring Thickness</label><div class="slider-row"><input type="range" id="healthRingWidthLayout" min="1" max="16" step="1" value="4"><span class="range-val" id="healthRingWidthLayout-val">4</span></div></div>
+
+              <h4 class="subsection-label">Elora Logo Badge</h4>
+              <div class="prop-group" id="edit-badgeW"><label>Badge Width</label><div class="slider-row"><input type="range" id="badgeW" min="40" max="200" step="5" value="90"><span class="range-val" id="badgeW-val">90</span></div></div>
+              <div class="prop-group" id="edit-badgeH"><label>Badge Height</label><div class="slider-row"><input type="range" id="badgeH" min="16" max="100" step="2" value="34"><span class="range-val" id="badgeH-val">34</span></div></div>
+              <div class="prop-group" id="edit-badgeOffsetY"><label>Badge Y Offset from Cell Center</label><div class="slider-row"><input type="range" id="badgeOffsetY" min="-40" max="60" step="2" value="4"><span class="range-val" id="badgeOffsetY-val">4px</span></div></div>
+
+              <h4 class="subsection-label">Upper HUD / Scoreboard</h4>
+              <div class="prop-group" id="edit-scoreboardTopLayout"><label>Top Offset</label><div class="slider-row"><input type="range" id="scoreboardTopLayout" min="0" max="60" step="1" value="6"><span class="range-val" id="scoreboardTopLayout-val">6px</span></div></div>
+              <div class="prop-group" id="edit-scoreboardMaxWLayout"><label>Max Width</label><div class="slider-row"><input type="range" id="scoreboardMaxWLayout" min="300" max="1200" step="10" value="780"><span class="range-val" id="scoreboardMaxWLayout-val">780px</span></div></div>
+              <div class="prop-group" id="edit-scoreboardPadding"><label>Inner Padding</label><div class="slider-row"><input type="range" id="scoreboardPadding" min="2" max="20" step="1" value="6"><span class="range-val" id="scoreboardPadding-val">6px</span></div></div>
+              <div class="prop-group" id="edit-scoreboardRadiusLayout"><label>Border Radius</label><div class="slider-row"><input type="range" id="scoreboardRadiusLayout" min="0" max="30" step="1" value="16"><span class="range-val" id="scoreboardRadiusLayout-val">16px</span></div></div>
+              <div class="prop-group" id="edit-sbBgOpacity"><label>Background Opacity</label><div class="slider-row"><input type="range" id="sbBgOpacity" min="0" max="1" step="0.05" value="0.55"><span class="range-val" id="sbBgOpacity-val">0.55</span></div></div>
+              <div class="prop-group" id="edit-sbTextColor"><label>Text Color</label><div class="color-row"><input type="color" id="sbTextColor" value="#e0f7ff"><input type="text" id="sbTextColor-text" value="#e0f7ff" class="color-text"></div></div>
+              <div class="prop-group" id="edit-sbBoxShadowBlur"><label>Box Shadow Blur</label><div class="slider-row"><input type="range" id="sbBoxShadowBlur" min="0" max="40" step="1" value="18"><span class="range-val" id="sbBoxShadowBlur-val">18px</span></div></div>
+              <div class="prop-group" id="edit-sbBorderWidth"><label>Border Width</label><div class="slider-row"><input type="range" id="sbBorderWidth" min="0" max="4" step="1" value="0"><span class="range-val" id="sbBorderWidth-val">0px</span></div></div>
+              <div class="prop-group" id="edit-sbBorderColor"><label>Border Color</label><div class="color-row"><input type="color" id="sbBorderColor" value="#38bdf8"><input type="text" id="sbBorderColor-text" value="#38bdf8" class="color-text"></div></div>
+
+              <h4 class="subsection-label">Scoreboard Title Row</h4>
+              <div class="prop-group" id="edit-sbTitleFontSize"><label>Title Font Size</label><div class="slider-row"><input type="range" id="sbTitleFontSize" min="0.5" max="1.4" step="0.02" value="0.78"><span class="range-val" id="sbTitleFontSize-val">0.78em</span></div></div>
+              <div class="prop-group" id="edit-sbTitleColor"><label>Title Color</label><div class="color-row"><input type="color" id="sbTitleColor" value="#7dd3fc"><input type="text" id="sbTitleColor-text" value="#7dd3fc" class="color-text"></div></div>
+              <div class="prop-group" id="edit-sbTitleLetterSpacing"><label>Title Letter Spacing</label><div class="slider-row"><input type="range" id="sbTitleLetterSpacing" min="0" max="0.3" step="0.01" value="0.12"><span class="range-val" id="sbTitleLetterSpacing-val">0.12em</span></div></div>
+              <div class="prop-group" id="edit-sbTitleMarginBottom"><label>Title Bottom Margin</label><div class="slider-row"><input type="range" id="sbTitleMarginBottom" min="0" max="16" step="1" value="4"><span class="range-val" id="sbTitleMarginBottom-val">4px</span></div></div>
+
+              <h4 class="subsection-label">Scoreboard Content Row</h4>
+              <div class="prop-group" id="edit-sbRowGap"><label>Row Gap</label><div class="slider-row"><input type="range" id="sbRowGap" min="2" max="20" step="1" value="8"><span class="range-val" id="sbRowGap-val">8px</span></div></div>
+              <div class="prop-group" id="edit-sbAvatarsGap"><label>Avatars Gap</label><div class="slider-row"><input type="range" id="sbAvatarsGap" min="2" max="16" step="1" value="6"><span class="range-val" id="sbAvatarsGap-val">6px</span></div></div>
+              <div class="prop-group" id="edit-sbAvatarGlowBlur"><label>Avatar Glow Blur</label><div class="slider-row"><input type="range" id="sbAvatarGlowBlur" min="0" max="30" step="1" value="14"><span class="range-val" id="sbAvatarGlowBlur-val">14px</span></div></div>
+              <div class="prop-group" id="edit-sbAvatarGlowOpacity"><label>Avatar Glow Opacity</label><div class="slider-row"><input type="range" id="sbAvatarGlowOpacity" min="0" max="1" step="0.05" value="0.65"><span class="range-val" id="sbAvatarGlowOpacity-val">0.65</span></div></div>
+
+              <h4 class="subsection-label">Activations Text Style</h4>
+              <div class="prop-group" id="edit-activationsFontSize"><label>Font Size</label><div class="slider-row"><input type="range" id="activationsFontSize" min="0.6" max="1.4" step="0.02" value="0.82"><span class="range-val" id="activationsFontSize-val">0.82em</span></div></div>
+              <div class="prop-group" id="edit-activationsTextColor"><label>Label Color</label><div class="color-row"><input type="color" id="activationsTextColor" value="#e5e7eb"><input type="text" id="activationsTextColor-text" value="#e5e7eb" class="color-text"></div></div>
+              <div class="prop-group" id="edit-activationsNumColor"><label>Number Color</label><div class="color-row"><input type="color" id="activationsNumColor" value="#facc15"><input type="text" id="activationsNumColor-text" value="#facc15" class="color-text"></div></div>
+
+              <h4 class="subsection-label">Kill Chips Style</h4>
+              <div class="prop-group" id="edit-killChipFontSizeLayout"><label>Font Size</label><div class="slider-row"><input type="range" id="killChipFontSizeLayout" min="0.5" max="1.2" step="0.02" value="0.76"><span class="range-val" id="killChipFontSizeLayout-val">0.76em</span></div></div>
+              <div class="prop-group" id="edit-killChipBgOpacity"><label>Background Opacity</label><div class="slider-row"><input type="range" id="killChipBgOpacity" min="0" max="1" step="0.05" value="0.7"><span class="range-val" id="killChipBgOpacity-val">0.7</span></div></div>
+              <div class="prop-group" id="edit-killChipBorderColor"><label>Border Color</label><div class="color-row"><input type="color" id="killChipBorderColor" value="#94a3b8"><input type="text" id="killChipBorderColor-text" value="#94a3b8" class="color-text"></div></div>
+              <div class="prop-group" id="edit-killChipBorderOpacity"><label>Border Opacity</label><div class="slider-row"><input type="range" id="killChipBorderOpacity" min="0" max="1" step="0.05" value="0.35"><span class="range-val" id="killChipBorderOpacity-val">0.35</span></div></div>
+              <div class="prop-group" id="edit-killChipPadV"><label>Chip Vertical Padding</label><div class="slider-row"><input type="range" id="killChipPadV" min="1" max="12" step="1" value="4"><span class="range-val" id="killChipPadV-val">4px</span></div></div>
+              <div class="prop-group" id="edit-killChipPadH"><label>Chip Horizontal Padding</label><div class="slider-row"><input type="range" id="killChipPadH" min="2" max="20" step="1" value="8"><span class="range-val" id="killChipPadH-val">8px</span></div></div>
+              <div class="prop-group" id="edit-killChipGap"><label>Chips Spacing</label><div class="slider-row"><input type="range" id="killChipGap" min="2" max="16" step="1" value="6"><span class="range-val" id="killChipGap-val">6px</span></div></div>
+              <div class="prop-group" id="edit-killChipTextColor"><label>Text Color</label><div class="color-row"><input type="color" id="killChipTextColor" value="#e0f7ff"><input type="text" id="killChipTextColor-text" value="#e0f7ff" class="color-text"></div></div>
+              <div class="prop-group" id="edit-killIconSize"><label>Kill Icon Size</label><div class="slider-row"><input type="range" id="killIconSize" min="8" max="28" step="1" value="16"><span class="range-val" id="killIconSize-val">16px</span></div></div>
+
+              <h4 class="subsection-label">Marc Avatar (HUD)</h4>
+              <div class="prop-group" id="edit-marcAvatarSize"><label>Marc Avatar Size</label><div class="slider-row"><input type="range" id="marcAvatarSize" min="20" max="80" step="1" value="45"><span class="range-val" id="marcAvatarSize-val">45px</span></div></div>
+              <div class="prop-group" id="edit-marcAvatarBorderW"><label>Marc Avatar Border Width</label><div class="slider-row"><input type="range" id="marcAvatarBorderW" min="0" max="6" step="1" value="2"><span class="range-val" id="marcAvatarBorderW-val">2px</span></div></div>
+              <div class="prop-group" id="edit-marcAvatarBorderColor"><label>Marc Avatar Border</label><div class="color-row"><input type="color" id="marcAvatarBorderColor" value="#38bdf8"><input type="text" id="marcAvatarBorderColor-text" value="#38bdf8" class="color-text"></div></div>
+
+              <h4 class="subsection-label">Paul Avatar (HUD)</h4>
+              <div class="prop-group" id="edit-paulAvatarSize"><label>Paul Avatar Size</label><div class="slider-row"><input type="range" id="paulAvatarSize" min="20" max="80" step="1" value="45"><span class="range-val" id="paulAvatarSize-val">45px</span></div></div>
+              <div class="prop-group" id="edit-paulAvatarBorderW"><label>Paul Avatar Border Width</label><div class="slider-row"><input type="range" id="paulAvatarBorderW" min="0" max="6" step="1" value="2"><span class="range-val" id="paulAvatarBorderW-val">2px</span></div></div>
+              <div class="prop-group" id="edit-paulAvatarBorderColor"><label>Paul Avatar Border</label><div class="color-row"><input type="color" id="paulAvatarBorderColor" value="#38bdf8"><input type="text" id="paulAvatarBorderColor-text" value="#38bdf8" class="color-text"></div></div>
+
+              <h4 class="subsection-label">VC Icon (HUD)</h4>
+              <div class="prop-group" id="edit-vcIconSize"><label>VC Icon Size</label><div class="slider-row"><input type="range" id="vcIconSize" min="20" max="80" step="1" value="45"><span class="range-val" id="vcIconSize-val">45px</span></div></div>
+              <div class="prop-group" id="edit-vcIconEmoji"><label>VC Emoji</label><input type="text" id="vcIconEmoji" value="💰" class="full-width" style="max-width:80px"></div>
+              <div class="prop-group" id="edit-vcIconEmojiSize"><label>VC Emoji Font Size</label><div class="slider-row"><input type="range" id="vcIconEmojiSize" min="0.8" max="3.0" step="0.1" value="1.6"><span class="range-val" id="vcIconEmojiSize-val">1.6em</span></div></div>
+              <div class="prop-group" id="edit-vcIconBorderColor"><label>VC Icon Border</label><div class="color-row"><input type="color" id="vcIconBorderColor" value="#facc15"><input type="text" id="vcIconBorderColor-text" value="#facc15" class="color-text"></div></div>
+
+
+
+              <h4 class="subsection-label">Lower HUD / Status Bar</h4>
+              <div class="prop-group" id="edit-bottomHudPaddingLayout"><label>Bottom Bar Outer Padding</label><div class="slider-row"><input type="range" id="bottomHudPaddingLayout" min="0" max="20" step="1" value="4"><span class="range-val" id="bottomHudPaddingLayout-val">4px</span></div></div>
+              <div class="prop-group" id="edit-coreHudBgOpacity"><label>Bar Background Opacity</label><div class="slider-row"><input type="range" id="coreHudBgOpacity" min="0" max="1" step="0.05" value="0.9"><span class="range-val" id="coreHudBgOpacity-val">0.9</span></div></div>
+              <div class="prop-group" id="edit-coreHudRadius"><label>Bar Border Radius</label><div class="slider-row"><input type="range" id="coreHudRadius" min="0" max="30" step="1" value="14"><span class="range-val" id="coreHudRadius-val">14px</span></div></div>
+              <div class="prop-group" id="edit-coreHudPadV"><label>Bar Inner Padding (V)</label><div class="slider-row"><input type="range" id="coreHudPadV" min="0" max="16" step="1" value="5"><span class="range-val" id="coreHudPadV-val">5px</span></div></div>
+              <div class="prop-group" id="edit-coreHudPadH"><label>Bar Inner Padding (H)</label><div class="slider-row"><input type="range" id="coreHudPadH" min="0" max="20" step="1" value="8"><span class="range-val" id="coreHudPadH-val">8px</span></div></div>
+              <div class="prop-group" id="edit-coreHudMaxWLayout"><label>Bar Max Width</label><div class="slider-row"><input type="range" id="coreHudMaxWLayout" min="300" max="1200" step="10" value="780"><span class="range-val" id="coreHudMaxWLayout-val">780px</span></div></div>
+              <div class="prop-group" id="edit-coreHudBorderWidth"><label>Bar Border Width</label><div class="slider-row"><input type="range" id="coreHudBorderWidth" min="0" max="4" step="1" value="0"><span class="range-val" id="coreHudBorderWidth-val">0px</span></div></div>
+              <div class="prop-group" id="edit-coreHudBorderColor"><label>Bar Border Color</label><div class="color-row"><input type="color" id="coreHudBorderColor" value="#334155"><input type="text" id="coreHudBorderColor-text" value="#334155" class="color-text"></div></div>
+
+              <h4 class="subsection-label">Status Items (Pills)</h4>
+              <div class="prop-group" id="edit-coreItemFontSizeLayout"><label>Item Font Size</label><div class="slider-row"><input type="range" id="coreItemFontSizeLayout" min="0.5" max="1.2" step="0.02" value="0.78"><span class="range-val" id="coreItemFontSizeLayout-val">0.78em</span></div></div>
+              <div class="prop-group" id="edit-coreItemBgOpacity"><label>Item Background Opacity</label><div class="slider-row"><input type="range" id="coreItemBgOpacity" min="0" max="1" step="0.05" value="0.9"><span class="range-val" id="coreItemBgOpacity-val">0.9</span></div></div>
+              <div class="prop-group" id="edit-coreItemRadius"><label>Item Border Radius</label><div class="slider-row"><input type="range" id="coreItemRadius" min="0" max="999" step="1" value="999"><span class="range-val" id="coreItemRadius-val">999px</span></div></div>
+              <div class="prop-group" id="edit-coreItemPadV"><label>Item Padding (V)</label><div class="slider-row"><input type="range" id="coreItemPadV" min="1" max="12" step="1" value="4"><span class="range-val" id="coreItemPadV-val">4px</span></div></div>
+              <div class="prop-group" id="edit-coreItemPadH"><label>Item Padding (H)</label><div class="slider-row"><input type="range" id="coreItemPadH" min="2" max="20" step="1" value="10"><span class="range-val" id="coreItemPadH-val">10px</span></div></div>
+              <div class="prop-group" id="edit-coreItemColor"><label>Item Text Color</label><div class="color-row"><input type="color" id="coreItemColor" value="#e0f2ff"><input type="text" id="coreItemColor-text" value="#e0f2ff" class="color-text"></div></div>
+              <div class="prop-group" id="edit-coreItemGap"><label>Items Spacing</label><div class="slider-row"><input type="range" id="coreItemGap" min="2" max="16" step="1" value="6"><span class="range-val" id="coreItemGap-val">6px</span></div></div>
+
+              <h4 class="subsection-label">Message Bar</h4>
+              <div class="prop-group" id="edit-msgBarFontSizeLayout"><label>Font Size</label><div class="slider-row"><input type="range" id="msgBarFontSizeLayout" min="0.5" max="1.2" step="0.02" value="0.80"><span class="range-val" id="msgBarFontSizeLayout-val">0.80em</span></div></div>
+              <div class="prop-group" id="edit-msgBarColor"><label>Text Color</label><div class="color-row"><input type="color" id="msgBarColor" value="#c0c0e0"><input type="text" id="msgBarColor-text" value="#c0c0e0" class="color-text"></div></div>
+              <div class="prop-group" id="edit-msgBarPadTop"><label>Top Padding</label><div class="slider-row"><input type="range" id="msgBarPadTop" min="0" max="16" step="1" value="4"><span class="range-val" id="msgBarPadTop-val">4px</span></div></div>
+              <div class="prop-group" id="edit-msgBarPadBottom"><label>Bottom Padding</label><div class="slider-row"><input type="range" id="msgBarPadBottom" min="0" max="16" step="1" value="6"><span class="range-val" id="msgBarPadBottom-val">6px</span></div></div>
+
+              <h4 class="subsection-label">Marc Powerup (In-Game)</h4>
+              <div class="prop-group" id="edit-marcPUImgSize"><label>Marc Power-up Image Size</label><div class="slider-row"><input type="range" id="marcPUImgSize" min="60" max="300" step="10" value="160"><span class="range-val" id="marcPUImgSize-val">160</span></div></div>
+
+              <h4 class="subsection-label">Paul Powerup (In-Game)</h4>
+              <div class="prop-group" id="edit-paulPUImgSize"><label>Paul Power-up Image Size</label><div class="slider-row"><input type="range" id="paulPUImgSize" min="60" max="300" step="10" value="128"><span class="range-val" id="paulPUImgSize-val">128</span></div></div>
+
+              <h4 class="subsection-label">Game Over Avatars</h4>
+              <div class="prop-group" id="edit-goMarcAvatarSize"><label>Marc Avatar Size (Game Over)</label><div class="slider-row"><input type="range" id="goMarcAvatarSize" min="40" max="150" step="1" value="87"><span class="range-val" id="goMarcAvatarSize-val">87px</span></div></div>
+              <div class="prop-group" id="edit-goPaulAvatarSize"><label>Paul Avatar Size (Game Over)</label><div class="slider-row"><input type="range" id="goPaulAvatarSize" min="40" max="150" step="1" value="70"><span class="range-val" id="goPaulAvatarSize-val">70px</span></div></div>
+              <div class="prop-group" id="edit-goVcAvatarSize"><label>VC Icon Size (Game Over)</label><div class="slider-row"><input type="range" id="goVcAvatarSize" min="40" max="150" step="1" value="70"><span class="range-val" id="goVcAvatarSize-val">70px</span></div></div>
+            </section>
+
+            <section class="editor-section" id="sec-startlayout"><h3>Start Screen Layout</h3>
+              <div class="prop-group" id="edit-startPadding"><label>Padding</label><div class="slider-row"><input type="range" id="startPadding" min="8" max="40" step="2" value="16"><span class="range-val" id="startPadding-val">16px</span></div></div>
+              <div class="prop-group" id="edit-startGap"><label>Internal Gap</label><div class="slider-row"><input type="range" id="startGap" min="2" max="20" step="1" value="8"><span class="range-val" id="startGap-val">8px</span></div></div>
+            </section>
+            <section class="editor-section" id="sec-ordering"><h3>Element Ordering</h3>
+              <p class="help-text">Drag to reorder start screen elements.</p>
+              <ul id="element-order" class="sortable-list">
+                <li data-elem="button" draggable="true"><span class="drag-handle">⠿</span> Launch Button + Subtitle</li>
+                <li data-elem="narrative" draggable="true"><span class="drag-handle">⠿</span> Narrative Text</li>
+                <li data-elem="factbox" draggable="true"><span class="drag-handle">⠿</span> Fact Box</li>
+                <li data-elem="instructions" draggable="true"><span class="drag-handle">⠿</span> Instructions</li>
+                <li data-elem="footer" draggable="true"><span class="drag-handle">⠿</span> Footer</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: Media ═══ -->
+        <div class="tab-content" data-panel="media">
+          <div class="panel-scroll">
+            <section class="editor-section" id="sec-media-images"><h3>Image Files (.png / .jpg)</h3>
+              <p class="help-text">Enter file paths or URLs for each image asset. Changes are reflected in the exported HTML.</p>
+              <div class="prop-group" id="edit-marcImgSrc"><label>Marc Avatar Image</label><input type="text" id="marcImgSrc" value="marc.png" class="full-width" placeholder="marc.png or https://..."></div>
+              <div class="prop-group" id="edit-paulImgSrc"><label>Paul Avatar Image</label><input type="text" id="paulImgSrc" value="paul.png" class="full-width" placeholder="paul.png or https://..."></div>
+              <div class="prop-group" id="edit-eloraLogoSrc"><label>Elora Logo Image</label><input type="text" id="eloraLogoSrc" value="Elora-Therapeutics-LogoStackedBlue.jpg" class="full-width" placeholder="logo.jpg or https://..."></div>
+            </section>
+
+            <section class="editor-section" id="sec-media-audio"><h3>Audio Files (.mp3)</h3>
+              <p class="help-text">Enter file paths or URLs for each audio asset.</p>
+              <div class="prop-group" id="edit-marcVoiceSrc"><label>Marc Voice Audio</label><input type="text" id="marcVoiceSrc" value="marc.mp3" class="full-width" placeholder="marc.mp3 or https://..."></div>
+              <div class="prop-group" id="edit-paulVoiceSrc"><label>Paul Voice Audio</label><input type="text" id="paulVoiceSrc" value="paul.mp3" class="full-width" placeholder="paul.mp3 or https://..."></div>
+              <div class="prop-group" id="edit-coinsAudioSrc"><label>VC Coins Sound</label><input type="text" id="coinsAudioSrc" value="coins.mp3" class="full-width" placeholder="coins.mp3 or https://..."></div>
+              <div class="prop-group" id="edit-fightAudioSrc"><label>Fight Music</label><input type="text" id="fightAudioSrc" value="fight.mp3" class="full-width" placeholder="fight.mp3 or https://..."></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: Source Code ═══ -->
+        <div class="tab-content" data-panel="code">
+          <div class="panel-scroll code-panel">
+            <div class="code-toolbar">
+              <span>Generated HTML Source</span>
+              <button id="btn-copy-code" class="text-btn">Copy</button>
+            </div>
+            <pre id="code-output"><code></code></pre>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Preview area -->
+      <main id="preview-area">
+        <div id="preview-toolbar">
+          <div class="preview-controls">
+            <button class="preview-size active" data-w="100%" data-h="100%" title="Full">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </button>
+            <button class="preview-size" data-w="375px" data-h="667px" title="Mobile">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="preview-label">
+            <span id="preview-dims"></span>
+            <span id="nav-hint" class="nav-hint">Click any element in the preview to jump to its editor</span>
+          </div>
+          <div class="preview-actions">
+            <button id="btn-refresh" class="icon-btn" title="Reload preview">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"/></svg>
+            </button>
+            <select id="preview-screen">
+              <option value="start">Start Screen</option>
+              <option value="playing">Playing (paused)</option>
+              <option value="gameover">Game Over</option>
+            </select>
+          </div>
+        </div>
+        <div id="preview-frame-wrapper">
+          <iframe id="preview-frame" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="editor.js"></script>
+</body>
+</html>
